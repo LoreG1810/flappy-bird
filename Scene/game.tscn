@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b4l3rje2v5nx8"]
+
+[ext_resource type="Script" uid="uid://d2ocavifg6wls" path="res://Script/spawner_muri.gd" id="1_03iqk"]
+[ext_resource type="PackedScene" uid="uid://crn7wbbpn1nao" path="res://Scene/player.tscn" id="1_mhtsl"]
+[ext_resource type="Script" uid="uid://c7jgpwbmiyau4" path="res://Script/death_zone.gd" id="2_w51g1"]
+[ext_resource type="PackedScene" uid="uid://b1uleeyrprmf6" path="res://Scene/muri.tscn" id="3_4jv7b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q83yl"]
+size = Vector2(1927, 115)
+
+[node name="Game" type="Node2D" unique_id=571322210]
+script = ExtResource("1_03iqk")
+
+[node name="Muri" parent="." unique_id=906410984 instance=ExtResource("3_4jv7b")]
+position = Vector2(2000, 540)
+
+[node name="Player" parent="." unique_id=493160467 groups=["player"] instance=ExtResource("1_mhtsl")]
+position = Vector2(500, 540)
+
+[node name="Fondo" type="Area2D" parent="." unique_id=1285049532]
+position = Vector2(965, 1330)
+script = ExtResource("2_w51g1")
+metadata/_custom_type_script = "uid://c7jgpwbmiyau4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fondo" unique_id=1850983039]
+shape = SubResource("RectangleShape2D_q83yl")
+
+[node name="Tetto" type="Area2D" parent="." unique_id=739429364]
+position = Vector2(965, -250)
+script = ExtResource("2_w51g1")
+metadata/_custom_type_script = "uid://c7jgpwbmiyau4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tetto" unique_id=1497370507]
+shape = SubResource("RectangleShape2D_q83yl")
