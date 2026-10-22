@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cva33vmechxxe"]
+
+[node name="GameOverOverlay" type="CanvasLayer" unique_id=1335863022]
+process_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=1302868924]
+offset_left = 897.0
+offset_top = 529.0
+offset_right = 989.0
+offset_bottom = 552.0
+text = "Game Over!"
+
+[node name="Button" type="Button" parent="." unique_id=546309512]
+offset_left = 892.0
+offset_top = 559.0
+offset_right = 1005.0
+offset_bottom = 603.0
+text = "Ricomincia"

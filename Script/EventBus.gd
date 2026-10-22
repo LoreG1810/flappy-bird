@@ -2,6 +2,6 @@
 extends Node
 
 # Quando si fa un punto
-signal Score
+signal _Score
 # Quando si muore
 signal Death

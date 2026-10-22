@@ -6,7 +6,7 @@ var velocita: Vector2 = Vector2(0, 0)
 var score: int = 0
 
 func _ready() -> void:
-	EventBus.Score.connect(_score)
+	EventBus._Score.connect(_score)
 	EventBus.Death.connect(_death)
 
 func _physics_process(_delta: float) -> void:
