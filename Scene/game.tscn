@@ -13,7 +13,7 @@ size = Vector2(1927, 115)
 script = ExtResource("1_03iqk")
 
 [node name="Muri" parent="." unique_id=906410984 instance=ExtResource("3_4jv7b")]
-position = Vector2(2000, 540)
+position = Vector2(1993, 540)
 
 [node name="Player" parent="." unique_id=493160467 groups=["player"] instance=ExtResource("1_mhtsl")]
 position = Vector2(500, 540)

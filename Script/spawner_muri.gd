@@ -1,4 +1,5 @@
 extends Node2D
+
 # Carica la scena prima di inizializarla
 var muri = preload("res://Scene/muri.tscn")
 # Counter per decidere ogni quanto spawnare un muro
