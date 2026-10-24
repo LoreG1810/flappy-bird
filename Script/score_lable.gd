@@ -7,7 +7,7 @@ var score: int = 0
 func _ready() -> void:
 	EventBus._Score.connect(_update_score)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# Aggiorna la variabile e il label
 func _update_score():
 	score += 1
-	score_lable.text = "Score:" + str(score)
+	score_lable.text = "Score: " + str(score)

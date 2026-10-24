@@ -35,5 +35,3 @@ metadata/_custom_type_script = "uid://c7jgpwbmiyau4"
 shape = SubResource("RectangleShape2D_q83yl")
 
 [node name="UI" parent="." unique_id=1398749132 instance=ExtResource("5_ihreq")]
-scale = Vector2(10, 10)
-transform = Transform2D(10, 0, 0, 10, 0, 0)
