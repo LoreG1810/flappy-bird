@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://crn7wbbpn1nao" path="res://Scene/player.tscn" id="1_mhtsl"]
 [ext_resource type="Script" uid="uid://c7jgpwbmiyau4" path="res://Script/death_zone.gd" id="2_w51g1"]
 [ext_resource type="PackedScene" uid="uid://b1uleeyrprmf6" path="res://Scene/muri.tscn" id="3_4jv7b"]
+[ext_resource type="PackedScene" uid="uid://cktqs1ignw3n" path="res://Scene/ui.tscn" id="5_ihreq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q83yl"]
 size = Vector2(1927, 115)
@@ -32,3 +33,7 @@ metadata/_custom_type_script = "uid://c7jgpwbmiyau4"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tetto" unique_id=1497370507]
 shape = SubResource("RectangleShape2D_q83yl")
+
+[node name="UI" parent="." unique_id=1398749132 instance=ExtResource("5_ihreq")]
+scale = Vector2(10, 10)
+transform = Transform2D(10, 0, 0, 10, 0, 0)
