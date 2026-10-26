@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dobqemoql7e1l"]
 
 [ext_resource type="Script" uid="uid://d1m03etx1qm5t" path="res://Script/start_screan.gd" id="1_c60lh"]
+[ext_resource type="FontFile" uid="uid://depsl3weleljc" path="res://Font/Minecraft.ttf" id="2_wq77e"]
 
 [node name="StartScrean" type="Node2D" unique_id=411294614]
 script = ExtResource("1_c60lh")
@@ -14,12 +15,13 @@ offset_bottom = 40.0
 [node name="Button" type="Button" parent="Control" unique_id=110020619]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 21.45
-anchor_top = 11.525
-anchor_right = 24.875
-anchor_bottom = 13.4
+anchor_right = 48.000004
+anchor_bottom = 27.000002
+offset_right = -0.00012207031
+offset_bottom = -0.00012207031
 tooltip_text = "Inizia il gioco"
+theme_override_fonts/font = ExtResource("2_wq77e")
+theme_override_font_sizes/font_size = 75
 text = "Gioca!"
-metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Control/Button" to="." method="_pressed"]

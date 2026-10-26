@@ -7,12 +7,13 @@ var i = 0
 var time: float = 0
 
 func _process(delta: float) -> void:
-	# Ogni 2 secondi crea un muro
-	if time >= 2:
-		spawn_muri()
-		time = 0
-	else:
-		time = time + delta
+	if EventBus.Play:
+		# Ogni 2 secondi crea un muro
+		if time >= 2:
+			spawn_muri()
+			time = 0
+		else:
+			time = time + delta
 
 func spawn_muri():
 	# Crea una istanza della scena

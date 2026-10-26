@@ -46,13 +46,14 @@ func _ready() -> void:
 			velocita.y = rand_y_speed
 
 func _physics_process(_delta: float) -> void:
-	# Flippa la velocita verticale se sta andando offscreen 
-	if position.y <= 300 or position.y >= 780:
-		velocita.y *= -1
+	if EventBus.Play:
+		# Flippa la velocita verticale se sta andando offscreen 
+		if position.y <= 300 or position.y >= 780:
+			velocita.y *= -1
 
-	# Effettua il movimento
-	position += velocita
+		# Effettua il movimento
+		position += velocita
 
-	# Se va off screan lo elimina per non occupare spazio in memoria
-	if position.x <= -100:
-		queue_free()
+		# Se va off screan lo elimina per non occupare spazio in memoria
+		if position.x <= -100:
+			queue_free()
