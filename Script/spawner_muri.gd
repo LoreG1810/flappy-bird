@@ -4,13 +4,15 @@ extends Node2D
 var muri = preload("res://Scene/muri.tscn")
 # Counter per decidere ogni quanto spawnare un muro
 var i = 0
+var time: float = 0
 
-func _process(_delta: float) -> void:
-	if i == 120:
+func _process(delta: float) -> void:
+	# Ogni 2 secondi crea un muro
+	if time >= 2:
 		spawn_muri()
-		i = 0
+		time = 0
 	else:
-		i += 1
+		time = time + delta
 
 func spawn_muri():
 	# Crea una istanza della scena
