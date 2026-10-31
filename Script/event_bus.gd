@@ -13,6 +13,7 @@ var Play: bool = true
 var is_Dead: bool = false
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	Score.connect(_on_score)
 	Death.connect(_on_death)
 
@@ -20,6 +21,10 @@ func _process(_delta: float) -> void:
 	
 	if not Play and is_Dead and Input.is_action_just_pressed("Salta"):
 		_restart_game()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Pausa"):
+		get_tree().paused = not get_tree().paused
 
 # Agiorna la score
 func _on_score():
@@ -34,4 +39,5 @@ func _restart_game() -> void:
 	current_score = 0
 	Play = true
 	is_Dead = false
+	get_tree().paused = false
 	get_tree().call_deferred("change_scene_to_file", "res://Scene/game.tscn")

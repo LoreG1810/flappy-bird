@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://depsl3weleljc" path="res://Font/Minecraft.ttf" id="2_wq77e"]
 
 [node name="StartScrean" type="Node2D" unique_id=411294614]
+process_mode = 3
 script = ExtResource("1_c60lh")
 
 [node name="Control" type="Control" parent="." unique_id=4253074]
