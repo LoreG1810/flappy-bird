@@ -1,11 +1,16 @@
-extends Control 
+extends Control
 
-func _process(_delta: float) -> void:
-	
+func _ready() -> void:
+	self.modulate.a = 0.0
+
+func _process(delta: float) -> void:
 	if get_tree().paused:
 		visible = true
+		self.modulate.a = lerp(self.modulate.a, 1.0, 20 * delta)
 	else:
-		visible = false
+		self.modulate.a = lerp(self.modulate.a, 0.0, 20 * delta)
+		if self.modulate.a <= 0.1:
+			visible = false
 
 func _on_continua_pressed() -> void:
 	# Mette il gioco in "play"
