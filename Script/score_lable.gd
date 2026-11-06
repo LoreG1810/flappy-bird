@@ -1,7 +1,8 @@
-extends CanvasLayer
+extends Label
 
-@onready var score_lable: Label = $ScoreLable
+func _ready() -> void:
+	add_theme_color_override("font_color", EventBus.colore)
 
 func _process(_delta: float) -> void:
 	var score: int = EventBus.current_score
-	score_lable.text = "Score: " + str(score)
+	text = "Score: " + str(score)

@@ -10,6 +10,13 @@ height = 88.0
 [node name="Player" type="CharacterBody2D" unique_id=843627942]
 script = ExtResource("1_y8w33")
 
+[node name="Colore" type="ColorRect" parent="." unique_id=279391704]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.37254903, 0.8039216, 0.89411765, 1)
+
 [node name="Sprite" type="Sprite2D" parent="." unique_id=498611087]
 scale = Vector2(8, 8)
 texture = ExtResource("2_y8w33")

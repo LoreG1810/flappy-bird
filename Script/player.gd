@@ -4,6 +4,9 @@ extends CharacterBody2D
 var accelerazione: Vector2 = Vector2(0, 0.5)
 var velocita: Vector2 = Vector2(0, 0)
 
+func _ready() -> void:
+	$Colore.color = EventBus.colore
+
 func _physics_process(_delta: float) -> void:
 	# Defiamo come funziona il movimento
 	# Se il giocatrore Salta resettiamo la velocita

@@ -12,8 +12,12 @@ var Play: bool = true
 # Se il personaggio è morto
 var is_Dead: bool = false
 
+var colore: Color = "#5fcde4"
+
 func _ready() -> void:
+	# Funziona sempre
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Connette i segnali
 	Score.connect(_on_score)
 	Death.connect(_on_death)
 
@@ -35,6 +39,7 @@ func _on_death():
 	Play = false
 	is_Dead = true
 
+# Resetta il gioco
 func _restart_game() -> void:
 	current_score = 0
 	Play = true

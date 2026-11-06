@@ -36,6 +36,39 @@ shadow_color = Color(0, 0, 0, 0.22745098)
 shadow_size = 10
 shadow_offset = Vector2(5, 5)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ur6gg"]
+content_margin_top = 10.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52pyj"]
+content_margin_top = 10.0
+bg_color = Color(0.542318, 0.54231805, 0.5423178, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8dofg"]
+content_margin_top = 10.0
+bg_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
 [node name="PauseMenu" type="Control" unique_id=286566435]
 process_mode = 3
 propagate_maximum_size = true
@@ -123,9 +156,9 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_i3got")
 theme_override_font_sizes/font_size = 65
-theme_override_styles/normal = SubResource("StyleBoxFlat_pb20q")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_88wup")
-theme_override_styles/hover = SubResource("StyleBoxFlat_uwwgd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ur6gg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_52pyj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8dofg")
 text = "Esci"
 
 [connection signal="pressed" from="Menu/Continua" to="." method="_on_continua_pressed"]

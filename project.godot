@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Flappy_Bird"
-run/main_scene="uid://dobqemoql7e1l"
+config/name="Flappy_AI"
+run/main_scene="uid://dubth3234glga"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

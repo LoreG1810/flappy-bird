@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://dubth3234glga"]
+
+[ext_resource type="FontFile" uid="uid://depsl3weleljc" path="res://Font/Minecraft.ttf" id="1_ftydy"]
+[ext_resource type="Script" uid="uid://cwfapbl7tm58j" path="res://Script/main_menu.gd" id="1_kqsxi"]
+[ext_resource type="Texture2D" uid="uid://cm6fsc5vdjagc" path="res://Sprite/player.png" id="2_87ipw"]
+[ext_resource type="Texture2D" uid="uid://rkxlkd1oem0o" path="res://Sprite/edificio.png" id="3_hii65"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftydy"]
+content_margin_top = 10.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87ipw"]
+content_margin_top = 10.0
+bg_color = Color(0.542318, 0.54231805, 0.5423178, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hii65"]
+content_margin_top = 10.0
+bg_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kqsxi"]
+content_margin_top = 10.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvidh"]
+content_margin_top = 10.0
+bg_color = Color(0.542318, 0.54231805, 0.5423178, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hptlk"]
+content_margin_top = 10.0
+bg_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[node name="MainMenu" type="Control" unique_id=1427937294]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kqsxi")
+
+[node name="Label" type="Label" parent="." unique_id=1711210662]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -456.5
+offset_right = 456.5
+offset_bottom = 320.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_ftydy")
+theme_override_font_sizes/font_size = 200
+text = "Flappy IA"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1846871081]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -287.75
+offset_top = -183.0
+offset_right = 287.75
+offset_bottom = 317.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Gioca" type="Button" parent="Menu" unique_id=2087711253]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ftydy")
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_ftydy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_87ipw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hii65")
+text = "Gioca"
+
+[node name="PvA" type="Button" parent="Menu" unique_id=1933338985]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ftydy")
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_ftydy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_87ipw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hii65")
+text = "Player V.S. IA"
+
+[node name="Opzioni" type="Button" parent="Menu" unique_id=2113698855]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ftydy")
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_ftydy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_87ipw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hii65")
+text = "Opzioni"
+
+[node name="Esci" type="Button" parent="Menu" unique_id=974769754]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ftydy")
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_kqsxi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pvidh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hptlk")
+text = "Esci"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1109300228]
+layout_mode = 0
+offset_left = 361.0
+offset_top = 389.0
+offset_right = 433.0
+offset_bottom = 468.0
+color = Color(0.37254903, 0.8039216, 0.89411765, 1)
+
+[node name="Player" type="Sprite2D" parent="." unique_id=1693172104]
+position = Vector2(399.99994, 430.99997)
+rotation = -0.3577925
+scale = Vector2(15, 15)
+texture = ExtResource("2_87ipw")
+
+[node name="Edificio" type="Sprite2D" parent="." unique_id=896765654]
+position = Vector2(1683.0001, -5.000003)
+scale = Vector2(10, 10)
+texture = ExtResource("3_hii65")
+
+[node name="Edificio2" type="Sprite2D" parent="." unique_id=1795882477]
+position = Vector2(1683, 1170)
+rotation = 3.1415927
+scale = Vector2(10, 10)
+texture = ExtResource("3_hii65")
+
+[connection signal="pressed" from="Menu/Gioca" to="." method="_on_gioca_pressed"]
+[connection signal="pressed" from="Menu/PvA" to="." method="_on_pva_pressed"]
+[connection signal="pressed" from="Menu/Opzioni" to="." method="_on_opzioni_pressed"]
+[connection signal="pressed" from="Menu/Esci" to="." method="_on_esci_pressed"]
