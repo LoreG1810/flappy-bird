@@ -7,11 +7,11 @@ signal Score
 var current_score: int = 0
 # Quando si muore
 signal Death
-# Se il gioco è partito
-var Play: bool = true
 # Se il personaggio è morto
 var is_Dead: bool = false
-
+# Se può saltare
+var Play: bool = true
+# Da il colore del personaggio
 var colore: Color = "#5fcde4"
 
 func _ready() -> void:

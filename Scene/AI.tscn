@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://blhvxfw87r6i8"]
+
+[ext_resource type="Script" uid="uid://dfwa3uhjtax1m" path="res://Script/Ai.gd" id="1_owntc"]
+[ext_resource type="Texture2D" uid="uid://bmkisi2iny0e8" path="res://Sprite/AI.png" id="2_2q5pl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v4r3o"]
+radius = 36.0
+height = 88.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1295067667]
+script = ExtResource("1_owntc")
+
+[node name="Colore" type="ColorRect" parent="." unique_id=1088141673]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=388392262]
+scale = Vector2(8, 8)
+texture = ExtResource("2_2q5pl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1104319664]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_v4r3o")

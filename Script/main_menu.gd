@@ -1,5 +1,8 @@
 extends Control
 
+func _process(delta: float) -> void:
+	$ColorRect.color = EventBus.colore
+
 func _on_gioca_pressed() -> void:
 	# Fa partire il gioco
 	get_tree().paused = false
