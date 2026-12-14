@@ -1,26 +1,12 @@
-extends CharacterBody2D
+extends BaseBird
 
-# Definisce le variabili fondamentali
-var accelerazione: Vector2 = Vector2(0, 0.5)
-var velocita: Vector2 = Vector2(0, 0)
-
-func _ready() -> void:
+func _physics_process(delta: float) -> void:
+	# Imposta il colore degli occhi
 	$Colore.color = EventBus.colore
-
-func _physics_process(_delta: float) -> void:
-	# Defiamo come funziona il movimento
+	
 	# Se il giocatrore Salta resettiamo la velocita
 	if EventBus.Play:
 		if Input.is_action_just_pressed("Salta"):
-			velocita.y = -11.5
-
-	# Incrementa la velocità per mezzo dell'acelerazione
-	velocita += accelerazione
-	position += velocita
-
-	# Settiamo una rotazione in base alla velocità
-	if velocita.y <= 23:
-		rotation_degrees = lerp(rotation_degrees, (velocita.y / 11.5) * 45, 15.0 * _delta)
-		
-	if position.y >= 2000:
-		queue_free()
+			jump()
+	
+	update(delta)

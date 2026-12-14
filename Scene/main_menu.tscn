@@ -173,20 +173,22 @@ offset_right = 428.0
 offset_bottom = 526.0
 color = Color(0.37254903, 0.8039216, 0.89411765, 1)
 
-[node name="Player" type="Sprite2D" parent="." unique_id=1693172104]
+[node name="Decorazioni" type="Node2D" parent="." unique_id=1406102898]
+
+[node name="Player" type="Sprite2D" parent="Decorazioni" unique_id=1693172104]
 position = Vector2(399, 492)
 rotation = -0.3577925
 scale = Vector2(15, 15)
 texture = ExtResource("2_87ipw")
 
-[node name="Edificio" type="Sprite2D" parent="." unique_id=896765654]
-position = Vector2(1683.0001, -5.000003)
+[node name="Edificio2" type="Sprite2D" parent="Decorazioni" unique_id=1795882477]
+position = Vector2(1683, 1170)
+rotation = -3.1415925
 scale = Vector2(10, 10)
 texture = ExtResource("3_hii65")
 
-[node name="Edificio2" type="Sprite2D" parent="." unique_id=1795882477]
-position = Vector2(1683, 1170)
-rotation = 3.1415927
+[node name="Edificio" type="Sprite2D" parent="Decorazioni" unique_id=896765654]
+position = Vector2(1683.0001, -5.000003)
 scale = Vector2(10, 10)
 texture = ExtResource("3_hii65")
 
