@@ -8,8 +8,6 @@ class SortingError(Exception):
         self.value = value
 
 
-# Al momento della crezione dei dizionari con la funzione sorted e una lambda
-
 # Crea una nuova generazione sulla base di quella passata e i suoi risultati
 def new_gen(old_gen, risultati_gen):
     # Controlli preliminari
@@ -18,7 +16,16 @@ def new_gen(old_gen, risultati_gen):
     if not old_gen["generazione"] == risultati_gen["generazione"]:
         raise GenError("Generazioni errate: stai paragonando 2 gen diverse")
 
+    # Calcola il fittnes e mette gli uccelli in ordine di chi ne ha di più
     fitness = calculate_fitness(old_gen, risultati_gen)
+    fitness.sort(key=lambda item: float(item["fitness"])).reverse()
+
+    # Riordina la popolazione della vechia generazione per avere id e indice della lista che corrispondono in modo da poter essere ripescati in base all'id dei 4 migliori
+    old_gen["popolazione"].sort(ket=lambda item: int(item["id"]))
+    elite = []
+    for member in fitness[:4]:
+        elite.append(old_gen["popolazione"][member["id"]])
+
 
 def calculate_fitness(gen, risultati_gen):
     # Controlli preliminari
