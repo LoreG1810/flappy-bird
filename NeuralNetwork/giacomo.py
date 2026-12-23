@@ -20,7 +20,7 @@ N_INPUT =  4
 N_HIDDEN = 4
 N_OUTPUT = 1
 posibilità_mutazione = 5 # espressa come 1/ numero della variabile
-mutazione_media = 0.2
+mutazione_media = 0.0
 cambiamento_mutazione = 0.5
 PERCORSO_GENERAZIONE = r"C:\Users\loren\OneDrive\Desktop\flappy-bird\NeuralNetwork\FileJson\generazione.json"
 PERCORSO_RISULTATI = r"C:\Users\loren\OneDrive\Desktop\flappy-bird\NeuralNetwork\FileJson\risultati.json"
@@ -29,7 +29,7 @@ TRAINING_TIME = 50
 # Crea una nuova generazione sulla base di quella passata e i suoi risultati
 def generate_new_gen(old_gen, risultati_gen):
     # Controlli preliminari
-    if not isinstance(old_gen, dict) and not isinstance(risultati_gen, dict):
+    if not isinstance(old_gen, dict) or not isinstance(risultati_gen, dict):
         raise TypeError("Tipo non supportato: la generazione deve essere un dict")
     if not old_gen["generazione"] == risultati_gen["generazione"]:
         raise GenError("Generazioni errate: stai paragonando 2 gen diverse")
@@ -48,54 +48,39 @@ def generate_new_gen(old_gen, risultati_gen):
         elite[i]["id"] = i
 
     # crea le nuove matrici
-    new_pop = elite.deepcopy()
+    new_pop = deepcopy(elite)
     while len(new_pop) < dimensione_popolazione:
-        # Nuovo id
-        new_id = len(new_pop)
-        # Nuovo W1
-        new_W1 = np.empty((N_HIDDEN, N_INPUT))
-        for riga in range(len(new_W1)):
-            for colonna in range(len(new_W1[riga])):
-                new_W1[riga][colonna] = rand.choice(elite)["W1"][riga][colonna]
-                if rand.randint(1,posibilità_mutazione) == 1:
-                    new_W1[riga][colonna] += rand.gauss(mutazione_media, cambiamento_mutazione)
-        # Nuovo b1
-        new_b1 = np.empty(N_HIDDEN)
-        for riga in range(len(new_b1)):
-            new_b1[riga] = rand.choice(elite)["b1"][riga]
-            if rand.randint(1,posibilità_mutazione) == 1:
-                new_b1[riga] += rand.gauss(mutazione_media, cambiamento_mutazione)
-        # Nuovo W2
-        new_W2 = np.empty((N_OUTPUT, N_HIDDEN))
-        for riga in range(len(new_W2)):
-            for colonna in range(len(new_W2[riga])):
-                new_W2[riga][colonna] = rand.choice(elite)["W2"][riga][colonna]
-                if rand.randint(1,posibilità_mutazione) == 1:
-                    new_W2[riga][colonna] += rand.gauss(mutazione_media, cambiamento_mutazione)
-        # Nuovo W2
-        new_b2 = np.empty(N_OUTPUT)
-        for riga in range(len(new_b2)):
-            new_b2[riga] = rand.choice(elite)["b2"][riga]
-            if rand.randint(1,posibilità_mutazione) == 1:
-                new_b2[riga] += rand.gauss(mutazione_media, cambiamento_mutazione)
-
         new_pop.append({
-            "id": new_id.tolist(),
-            "W1": new_W1.tolist(),
-            "b1": new_b1.tolist(),
-            "W2": new_W2.tolist(),
-            "b2": new_b2.tolist()
-            })
+        "id": len(new_pop),
+        "W1": nuovi_pesi(elite, "W1", (N_HIDDEN, N_INPUT)),
+        "b1": nuovi_pesi(elite, "b1", N_HIDDEN),
+        "W2": nuovi_pesi(elite, "W2", (N_OUTPUT, N_HIDDEN)),
+        "b2": nuovi_pesi(elite, "b2", N_OUTPUT)
+    })
 
     return {
         "generazione": old_gen["generazione"] + 1,
         "popolazione": new_pop
     }
-    
+
+# Crea W1, b1, W2 o b2 mescolando gli élite
+def nuovi_pesi(elite, chiave, forma):
+    nuovi = np.empty(forma)
+    for posizione in np.ndindex(forma):
+        genitore = np.array(rand.choice(elite)[chiave])
+        nuovi[posizione] = muta(genitore[posizione])
+    return nuovi.tolist()
+
+# Ogni tanto modifica un valore, altrimenti lo lascia uguale
+def muta(valore):
+    if rand.randint(1, posibilità_mutazione) == 1:
+        valore += rand.gauss(mutazione_media, cambiamento_mutazione)
+    return valore
+
 # clacola il fitness per ogni singolo membro del dizionario
 def calculate_fitness(gen, risultati_gen):
     # Controlli preliminari
-    if not isinstance(gen, dict) and not isinstance(risultati_gen, dict):
+    if not isinstance(gen, dict) or not isinstance(risultati_gen, dict):
         raise TypeError("Tipo non supportato: la generazione deve essere un dict")
     if not gen["generazione"] == risultati_gen["generazione"]:
         raise GenError("Generazioni errate: stai paragonando 2 gen diverse")
@@ -103,7 +88,7 @@ def calculate_fitness(gen, risultati_gen):
     # Calcola il fitness
     fitness = []
     for bird_risultati in risultati_gen["risultati"]:
-        fitness.append({"id": bird_risultati["id"], "fitness": int(bird_risultati["score"] * 10 + float(bird_risultati["tempo"]))})
+        fitness.append({"id": bird_risultati["id"], "fitness": bird_risultati["score"] * 10 + bird_risultati["tempo"]})
     return fitness
 
 # Legge i file json e ritorna un dict intero
@@ -117,11 +102,11 @@ def get_shi_from_json(path):
 def save_shi_to_json(path, shi):
     file_temporaneo = path + ".tmp"
     with open(file_temporaneo, "w", encoding="utf-8") as file:
-        json.dump(dati, file, indent=4)
+        json.dump(shi, file, indent=4)
 
     while True:
         try:
-            os.replace(temporaneo, percorso)
+            os.replace(file_temporaneo, path)
             return
         except PermissionError:
             time.sleep(0.05)
@@ -130,7 +115,7 @@ def save_shi_to_json(path, shi):
 def wait_risultati_udate(numero_gen):
     while True:
         risultati = get_shi_from_json(PERCORSO_RISULTATI)
-        if dati is not None and risultati["generazione"] == numero_gen:
+        if risultati is not None and risultati["generazione"] == numero_gen:
             return risultati
         time.sleep(0.2)
 
