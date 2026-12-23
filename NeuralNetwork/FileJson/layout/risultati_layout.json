@@ -1,0 +1,11 @@
+{
+    "generazione": "indica il numero della gen con una int",
+    "risultati": [
+        "lista che contiene 50 risultati diversi",
+        {
+            "id": "numero identificativo di ogni membro della popolazione",
+            "tempo": "rapresenta il tempo di vita di ogni uccello",
+            "score": "punteggio dell'uccello"
+        }
+    ]
+}

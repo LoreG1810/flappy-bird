@@ -1,0 +1,13 @@
+{
+    "generazione": "indica il numero della gen con una int",
+    "popolazione": [
+        "lista che contiene 50 uccelli diversi",
+        {
+            "id": "numero identificativo di ogni membro della popolazione",
+            "W1": "matrice con i primi pesi",
+            "b1": "vettore con i primi pesi",
+            "W2": "matrice con i secondi pesi",
+            "b2": "vettore con i secondi pesi"
+        }
+    ]
+}
