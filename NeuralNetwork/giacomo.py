@@ -24,6 +24,7 @@ mutazione_media = 0.2
 cambiamento_mutazione = 0.5
 PERCORSO_GENERAZIONE = r"C:\Users\loren\OneDrive\Desktop\flappy-bird\NeuralNetwork\FileJson\generazione.json"
 PERCORSO_RISULTATI = r"C:\Users\loren\OneDrive\Desktop\flappy-bird\NeuralNetwork\FileJson\risultati.json"
+TRAINING_TIME = 50
 
 # Crea una nuova generazione sulla base di quella passata e i suoi risultati
 def generate_new_gen(old_gen, risultati_gen):
@@ -114,10 +115,36 @@ def get_shi_from_json(path):
         return None
 
 def save_shi_to_json(path, shi):
-    pass
+    file_temporaneo = path + ".tmp"
+    with open(file_temporaneo, "w", encoding="utf-8") as file:
+        json.dump(dati, file, indent=4)
 
+    while True:
+        try:
+            os.replace(temporaneo, percorso)
+            return
+        except PermissionError:
+            time.sleep(0.05)
+
+# Aspetta che godot finisca e poi restituisce i risultati
+def wait_risultati_udate(numero_gen):
+    while True:
+        risultati = get_shi_from_json(PERCORSO_RISULTATI)
+        if dati is not None and risultati["generazione"] == numero_gen:
+            return risultati
+        time.sleep(0.2)
+
+# Funzione principale
 def main():
-    pass
+    # Prende la prima generazione dal file
+    current_gen = get_shi_from_json(PERCORSO_GENERAZIONE)
+
+    # Allena tante volte quante scritte nel training time
+    for _ in range(TRAINING_TIME):
+        risultati_current_gen = wait_risultati_udate(current_gen["generazione"])
+        new_gen = generate_new_gen(current_gen, risultati_current_gen)
+        save_shi_to_json(PERCORSO_GENERAZIONE, new_gen)
+        current_gen = new_gen
 
 if __name__ == "__main__":
     main()
