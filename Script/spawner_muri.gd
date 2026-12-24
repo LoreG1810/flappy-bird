@@ -3,10 +3,9 @@ extends Node2D
 # Carica la scena prima di inizializarla
 var muri = preload("res://Scene/muri.tscn")
 # Counter per decidere ogni quanto spawnare un muro
-var i = 0
 var time: float = 0
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if EventBus.Play:
 		# Ogni 2 secondi crea un muro
 		if time >= 2:
@@ -23,3 +22,8 @@ func spawn_muri():
 	muri_scene.position = Vector2(2000,y_muro)
 	# Aggiunge la scena al scene tree
 	add_child(muri_scene)
+
+func ricominca():
+	for muro in get_tree().get_nodes_in_group("muri"):
+		muro.queue_free()
+	time = 2

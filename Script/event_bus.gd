@@ -5,8 +5,10 @@ extends Node
 signal Score
 # Variabile che contiene il punteggio
 var current_score: int = 0
-# Quando si muore
+# Quando il player muore
 signal Death
+# qunado un AI muore
+signal AI_Death(bird)
 # Se il personaggio è morto
 var is_Dead: bool = false
 # Se può saltare

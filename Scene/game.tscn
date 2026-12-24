@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bc4dgnt411oa3" path="res://Script/score_lable.gd" id="5_thj8p"]
 [ext_resource type="FontFile" uid="uid://depsl3weleljc" path="res://Font/Minecraft.ttf" id="6_h8jt7"]
 [ext_resource type="PackedScene" uid="uid://cy3bm2i5oj4vo" path="res://Scene/pause_menu.tscn" id="6_sagxc"]
+[ext_resource type="PackedScene" uid="uid://blhvxfw87r6i8" path="res://Scene/AI.tscn" id="8_sagxc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q83yl"]
 size = Vector2(1927, 115)
@@ -51,3 +52,6 @@ theme_override_fonts/font = ExtResource("6_h8jt7")
 theme_override_font_sizes/font_size = 75
 text = "Score: 0"
 script = ExtResource("5_thj8p")
+
+[node name="CharacterBody2D" parent="." unique_id=1295067667 instance=ExtResource("8_sagxc")]
+position = Vector2(500, 540)

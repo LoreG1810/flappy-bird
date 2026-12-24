@@ -12,6 +12,8 @@ var rand_y_speed: int = randi_range(1, 3)
 var shift := false
 
 func _ready() -> void:
+	add_to_group("muri")
+	
 	# Fa in modo che i muri siano rapresentati sotto il Player
 	z_index = -1
 	# Questa if gestisce il tipo di movimento che fa il muro
